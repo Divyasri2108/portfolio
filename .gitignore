@@ -1,0 +1,19 @@
+# ─── Source images, not used by the site ──────────────────────────────────
+# The site serves the optimised portrait-640/1280 files instead. These two
+# are the originals: 3.1 MB and 108 KB. Keeping them out of the repo keeps
+# the deploy small. They stay on your disk, and this folder is inside
+# OneDrive, so they are already backed up.
+divyasri.jpeg
+divya.jpg
+
+# ─── Editor / machine-specific ────────────────────────────────────────────
+.vscode/
+
+# ─── OS junk ──────────────────────────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# ─── Vercel ───────────────────────────────────────────────────────────────
+.vercel

@@ -1,0 +1,1275 @@
+/* ==========================================================================
+   Divyasri — Portfolio  ·  "Terminal Couture"
+
+   1.  Tokens
+   2.  Reset & base
+   3.  Typography primitives
+   4.  Motion primitives (reveal / split / rule)
+   5.  Preloader
+   6.  Cursor & scroll progress
+   7.  Header
+   8.  Hero
+   9.  Section chrome
+   10. About
+   11. Expertise
+   12. Selected Work
+   13. Experience
+   14. Contact
+   15. Footer
+   16. Reduced motion
+   17. Media queries
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Tokens
+   ========================================================================== */
+
+:root {
+  /* Ground palette */
+  --graphite: #1A1917;
+  --paper: #F4F1EA;
+
+  /* Accent — warm terracotta, the one colour on the page */
+  --terracotta: #C97B69;
+
+  /* Type */
+  --mono: 'Martian Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-hero: clamp(2.75rem, 11vw, 8.5rem);
+  --fs-h2: clamp(1.9rem, 4.6vw, 3.4rem);
+  --fs-h3: clamp(1.05rem, 1.6vw, 1.35rem);
+  --fs-work: clamp(1.5rem, 3.4vw, 2.9rem);
+  --fs-lead: clamp(1.05rem, 1.5vw, 1.3rem);
+  --fs-body: clamp(1rem, 1.02vw, 1.0625rem);
+  --fs-meta: clamp(.8rem, .95vw, .9rem);
+  --fs-label: clamp(.65rem, .78vw, .75rem);
+
+  /* Layout */
+  --pad: clamp(1.25rem, 5vw, 5rem);
+  --maxw: 1400px;
+
+  /* Easing */
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --ease-soft: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* A single ground for the whole document — no per-section switching.
+   Every value below is contrast-checked against the graphite ground:
+     --ink   16.4:1   --ink-2 10.1:1   --ink-3 4.8:1
+     --accent 5.4:1   --error  6.9:1                     (WCAG AA or better) */
+body {
+  --bg: var(--graphite);
+  --ink: #F4F1EA;
+  --ink-2: #C9C4B8;
+  --ink-3: #8A857A;
+  --rule-c: #34322D;
+  --accent: var(--terracotta);
+  --error: #E28B7E;
+  /* Text placed ON the accent colour — ivory would only reach 2.9:1 */
+  --on-accent: var(--graphite);
+}
+
+
+/* ==========================================================================
+   2. Reset & base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  overflow-x: hidden;
+  font-feature-settings: 'tnum' 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: var(--pad);
+  z-index: 1000;
+  padding: .75rem 1.25rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  transition: top .3s var(--ease);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ==========================================================================
+   3. Typography primitives
+   ========================================================================== */
+
+.label,
+.meta dt,
+.chips li,
+.site-header,
+.site-footer,
+.hero__scroll,
+.role__date,
+.role__badge,
+.facts dd,
+.form-status,
+.btn {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: var(--fs-label);
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--mono);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.03em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Blinking block caret */
+.caret {
+  display: inline-block;
+  width: .55em;
+  height: 1em;
+  background: var(--accent);
+  vertical-align: -.12em;
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Status dot */
+.dot {
+  display: inline-block;
+  width: .5em;
+  height: .5em;
+  margin-right: .6em;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: .45;
+    transform: scale(.8);
+  }
+}
+
+/* Buttons.
+   isolation + z-index give the button its own stacking context, so the
+   ::before sweep at z-index:-1 sits above the button's own background but
+   still behind its text, instead of falling behind the page ground. */
+.btn {
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  display: inline-block;
+  padding: 1rem 1.9rem;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  overflow: hidden;
+  transition: color .45s var(--ease), border-color .45s var(--ease);
+  will-change: transform;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: translateY(101%);
+  transition: transform .5s var(--ease);
+  z-index: -1;
+}
+
+.btn>* {
+  position: relative;
+}
+
+.btn:hover {
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.btn:hover::before {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: .5;
+  pointer-events: none;
+}
+
+.btn--solid {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.btn--solid:hover {
+  color: var(--on-accent);
+}
+
+
+/* ==========================================================================
+   4. Motion primitives
+   ========================================================================== */
+
+/* Progressive enhancement: the hidden "before" states below are all scoped
+   to .js-motion, which script.js puts on <html> the moment it runs. With
+   JavaScript disabled — or if the script dies before that line — the page
+   simply renders in its finished state instead of staying blank. */
+
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity .9s var(--ease-soft) var(--delay, 0s),
+    transform .9s var(--ease-soft) var(--delay, 0s);
+}
+
+.js-motion [data-reveal].in-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hairline rules draw themselves left-to-right */
+.rule {
+  display: block;
+  height: 1px;
+  background: var(--rule-c);
+  transform-origin: left;
+  transition: transform 1.3s var(--ease), background-color .8s var(--ease-soft);
+}
+
+.js-motion .rule {
+  transform: scaleX(0);
+}
+
+.js-motion .rule.in-view {
+  transform: scaleX(1);
+}
+
+/* Split text — script.js wraps each char/word in .split__i > .split__c.
+   The padding gives the overflow box headroom for ascenders and descenders
+   (the hero uses line-height .92, which would otherwise clip the "y");
+   the matching negative margin cancels that padding for layout. */
+.split__i {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: .12em .04em .2em;
+  margin: -.12em -.04em -.2em;
+}
+
+.split__c {
+  display: inline-block;
+  transition: transform 1.05s var(--ease) var(--d, 0s);
+}
+
+.js-motion .split__c {
+  transform: translateY(125%);
+}
+
+.js-motion .in-view .split__c {
+  transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   5. Preloader
+   ========================================================================== */
+
+/* Hidden unless JS is driving it, so it can never trap a no-JS visitor */
+.preloader {
+  display: none;
+}
+
+.js-motion .preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--pad);
+  background: var(--graphite);
+  color: var(--paper);
+  transition: transform 1s var(--ease);
+}
+
+.preloader.is-done {
+  transform: translateY(-100%);
+}
+
+.preloader__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1.25rem;
+}
+
+.preloader__count {
+  font-family: var(--mono);
+  font-size: clamp(3rem, 12vw, 9rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.preloader__bar {
+  height: 1px;
+  background: #34322D;
+}
+
+.preloader__bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--terracotta);
+}
+
+
+/* ==========================================================================
+   6. Cursor & scroll progress
+   ========================================================================== */
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 800;
+  pointer-events: none;
+  display: none;
+  mix-blend-mode: difference;
+}
+
+body.has-cursor .cursor {
+  display: block;
+}
+
+body.has-cursor,
+body.has-cursor a,
+body.has-cursor button {
+  cursor: none;
+}
+
+.cursor__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #fff;
+  transition: width .3s var(--ease), height .3s var(--ease), margin .3s var(--ease);
+}
+
+.cursor.is-active .cursor__dot {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+}
+
+.cursor__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  font-family: var(--mono);
+  font-size: .55rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #000;
+  opacity: 0;
+  transition: opacity .25s var(--ease);
+  white-space: nowrap;
+}
+
+.cursor.is-active .cursor__label {
+  opacity: 1;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 700;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+
+/* ==========================================================================
+   7. Header
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.6rem var(--pad);
+  color: var(--ink);
+  transition: padding .5s var(--ease), background-color .5s var(--ease), color .8s var(--ease-soft);
+}
+
+.site-header.is-condensed {
+  padding-block: .85rem;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule-c);
+}
+
+.site-nav ul {
+  display: flex;
+  gap: clamp(1rem, 2.2vw, 2.25rem);
+}
+
+.site-nav a {
+  position: relative;
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--ink-2);
+  transition: color .4s var(--ease);
+}
+
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .5s var(--ease);
+}
+
+.site-nav a:hover,
+.site-nav a.is-current {
+  color: var(--accent);
+}
+
+.site-nav a:hover::after,
+.site-nav a.is-current::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+
+/* ==========================================================================
+   8. Hero
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8rem var(--pad) 4rem;
+  max-width: var(--maxw);
+  margin-inline: auto;
+}
+
+.hero__grid {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.hero__name {
+  font-size: var(--fs-hero);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: .92;
+}
+
+.hero__caret {
+  margin-top: -1.5rem;
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  line-height: 1;
+}
+
+.meta {
+  display: grid;
+  gap: .55rem;
+  max-width: 46rem;
+}
+
+.meta__row {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding-bottom: .55rem;
+  border-bottom: 1px solid var(--rule-c);
+}
+
+.meta dt {
+  color: var(--ink-3);
+}
+
+.meta dd {
+  font-family: var(--sans);
+  font-size: var(--fs-meta);
+  color: var(--ink);
+}
+
+.meta--contact dd a {
+  position: relative;
+  transition: color .35s var(--ease);
+}
+
+.meta--contact dd a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .45s var(--ease);
+}
+
+.meta--contact dd a:hover {
+  color: var(--accent);
+}
+
+.meta--contact dd a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.hero__line {
+  max-width: 34rem;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .9rem;
+  margin-top: .5rem;
+}
+
+.hero__scroll {
+  position: absolute;
+  right: var(--pad);
+  bottom: 2.5rem;
+  color: var(--ink-3);
+  writing-mode: vertical-rl;
+  animation: drift 2.6s ease-in-out infinite;
+}
+
+@keyframes drift {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: .45;
+  }
+
+  50% {
+    transform: translateY(12px);
+    opacity: 1;
+  }
+}
+
+
+/* ==========================================================================
+   9.  Section chrome
+   ========================================================================== */
+
+.section {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: clamp(5rem, 11vw, 9rem) var(--pad);
+}
+
+.section__head {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.section__title {
+  font-size: var(--fs-h2);
+}
+
+
+/* ==========================================================================
+   10. About
+   ========================================================================== */
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.plate__frame {
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--rule-c);
+}
+
+.plate__frame img {
+  border-radius: 50%;
+  transition: filter 1.4s var(--ease-soft), transform 1.4s var(--ease-soft);
+}
+
+.js-motion .plate__frame img {
+  filter: grayscale(1) contrast(1.06) brightness(1.02);
+  transform: scale(1.06);
+}
+
+.js-motion .plate.in-view .plate__frame img {
+  filter: grayscale(0) contrast(1) brightness(1);
+  transform: scale(1);
+}
+
+/* The source photo has a white studio background, which would otherwise read
+   as a lighter disc sitting on the warm paper. This feathers its outer edge
+   into whatever ground is currently active. */
+.plate__frame::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 46%, transparent 62%, var(--bg) 99%);
+  transition: background .8s var(--ease-soft);
+}
+
+/* Fine scanlines — a terminal tell, kept almost subliminal */
+.plate__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom,
+      rgba(26, 25, 23, .055) 0 1px,
+      transparent 1px 3px);
+}
+
+.about__body p {
+  max-width: 40rem;
+  margin-bottom: 1.4rem;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule-c);
+}
+
+.facts dt {
+  font-family: var(--mono);
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: var(--accent);
+}
+
+.facts dd {
+  margin-top: .5rem;
+  color: var(--ink-3);
+  line-height: 1.4;
+}
+
+
+/* ==========================================================================
+   11. Expertise
+   ========================================================================== */
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.skill {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule-c);
+}
+
+.skill h3 {
+  font-size: var(--fs-h3);
+  margin-bottom: 1.25rem;
+}
+
+.skill li {
+  padding: .7rem 0;
+  font-size: var(--fs-meta);
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule-c);
+  transition: color .35s var(--ease), padding-left .35s var(--ease);
+}
+
+.skill li:hover {
+  color: var(--accent);
+  padding-left: .6rem;
+}
+
+
+/* ==========================================================================
+   12. Selected Work
+   ========================================================================== */
+
+.works {
+  counter-reset: work;
+  border-top: 1px solid var(--rule-c);
+}
+
+.work {
+  counter-increment: work;
+  position: relative;
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) auto;
+  gap: clamp(1rem, 3vw, 3rem);
+  align-items: start;
+  padding: clamp(2rem, 4vw, 3.25rem) 0;
+  border-bottom: 1px solid var(--rule-c);
+  isolation: isolate;
+}
+
+/* Oxblood ground sweeps up behind the row on hover */
+.work::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(var(--pad) * -.4);
+  z-index: -1;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .55s var(--ease);
+}
+
+.work:hover::before {
+  transform: scaleY(1);
+}
+
+.work__num::before {
+  content: counter(work, decimal-leading-zero);
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  color: var(--accent);
+  transition: color .45s var(--ease);
+}
+
+.work__title {
+  font-size: var(--fs-work);
+  transition: transform .55s var(--ease);
+}
+
+.work__desc {
+  max-width: 44rem;
+  margin-top: 1rem;
+  color: var(--ink-2);
+  transition: color .45s var(--ease);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.25rem;
+}
+
+.chips li {
+  padding: .35rem .7rem;
+  border: 1px solid var(--rule-c);
+  color: var(--ink-3);
+  transition: border-color .45s var(--ease), color .45s var(--ease);
+}
+
+.work__link a,
+.work__nolink {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+
+.work__nolink {
+  color: var(--ink-3);
+}
+
+.work__link a {
+  color: var(--accent);
+  transition: color .45s var(--ease);
+}
+
+/* On hover the row inverts against the accent ground */
+.work:hover .work__title,
+.work:hover .work__desc,
+.work:hover .work__link a,
+.work:hover .work__nolink,
+.work:hover .work__num::before {
+  color: var(--on-accent);
+}
+
+.work:hover .work__title {
+  transform: translateX(.75rem);
+}
+
+.work:hover .chips li {
+  border-color: rgba(26, 25, 23, .45);
+  color: rgba(26, 25, 23, .9);
+}
+
+
+/* ==========================================================================
+   13. Experience
+   ========================================================================== */
+
+.role {
+  display: grid;
+  grid-template-columns: minmax(0, 22%) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule-c);
+}
+
+.role__when {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  align-items: flex-start;
+}
+
+.role__date {
+  color: var(--ink-3);
+}
+
+.role__badge {
+  padding: .3rem .65rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.role__title {
+  font-size: var(--fs-h3);
+}
+
+.role__org {
+  margin-top: .35rem;
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  color: var(--accent);
+  letter-spacing: -.01em;
+}
+
+.role__desc {
+  max-width: 44rem;
+  margin-top: 1.25rem;
+  color: var(--ink-2);
+}
+
+.role__points {
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--rule-c);
+}
+
+.role__points li {
+  position: relative;
+  padding: 1rem 0 1rem 2.25rem;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule-c);
+}
+
+.role__points li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  transition: transform .4s var(--ease);
+}
+
+.role__points li:hover::before {
+  transform: translateX(.35rem);
+}
+
+
+/* ==========================================================================
+   14. Contact
+   ========================================================================== */
+
+.contact__pitch {
+  font-family: var(--mono);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  max-width: 20ch;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.field {
+  position: relative;
+  margin-bottom: 2.25rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 1.1rem 0 .7rem;
+  font-size: var(--fs-meta);
+  resize: none;
+}
+
+.field label {
+  position: absolute;
+  top: 1.1rem;
+  left: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--ink-3);
+  pointer-events: none;
+  transition: transform .4s var(--ease), color .4s var(--ease), font-size .4s var(--ease);
+  transform-origin: left top;
+}
+
+.field input:focus+label,
+.field textarea:focus+label,
+.field input:not(:placeholder-shown)+label,
+.field textarea:not(:placeholder-shown)+label {
+  transform: translateY(-1.15rem) scale(.82);
+  color: var(--accent);
+}
+
+.field__rule {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--rule-c);
+}
+
+.field__rule::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .55s var(--ease);
+}
+
+.field input:focus~.field__rule::after,
+.field textarea:focus~.field__rule::after {
+  transform: scaleX(1);
+}
+
+/* Spam trap — must be unreachable to people and to assistive tech, but
+   still present in the DOM for bots to take the bait. */
+.is-honeypot {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -9999px;
+}
+
+.form-status {
+  min-height: 1.6rem;
+  margin-top: 1.25rem;
+  color: var(--ink-3);
+  text-transform: none;
+  letter-spacing: .04em;
+}
+
+.form-status.is-success {
+  color: var(--accent);
+}
+
+.form-status.is-error {
+  color: var(--error);
+}
+
+
+/* ==========================================================================
+   15. Footer
+   ========================================================================== */
+
+.site-footer {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding: 0 var(--pad) 2.5rem;
+}
+
+.site-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.75rem;
+  color: var(--ink-3);
+}
+
+.site-footer__top {
+  transition: color .35s var(--ease);
+}
+
+.site-footer__top:hover {
+  color: var(--accent);
+}
+
+
+/* ==========================================================================
+   16. Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Every element that starts hidden must resolve to its final state, or the
+     page renders blank. This is the failure mode to guard hardest against. */
+  [data-reveal],
+  [data-reveal].in-view {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .split__c {
+    transform: none !important;
+  }
+
+  .rule {
+    transform: scaleX(1) !important;
+  }
+
+  .plate__frame img {
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   17. Media queries
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+
+  .about__grid,
+  .contact__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plate {
+    max-width: 20rem;
+  }
+
+  .role {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .work {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+
+  .work__link {
+    grid-column: 2;
+  }
+
+  .skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .facts__item {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .facts dd {
+    margin-top: 0;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+
+  .meta__row {
+    grid-template-columns: 5rem 1fr;
+  }
+}
+
+/* Below this width the nav needs the full width to itself */
+@media (max-width: 620px) {
+  .site-header {
+    flex-wrap: wrap;
+    row-gap: .35rem;
+    padding-block: .9rem;
+  }
+
+  .site-nav {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-nav ul {
+    justify-content: flex-start;
+    gap: 1.15rem;
+  }
+
+  .site-nav a {
+    font-size: .62rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .meta__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .2rem;
+  }
+}

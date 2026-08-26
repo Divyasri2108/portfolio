@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--
+  ══════════════════════════════════════════════════════════════════════════
+  HOW TO EDIT THIS PAGE
+  ══════════════════════════════════════════════════════════════════════════
+
+  All text lives in this file. Nothing you need to change is hidden in
+  style.css or script.js.
+
+  · Search this file for the word  EDIT  to find every editable block.
+    Each one is opened and closed by a comment marker, and everything you
+    would normally want to change sits between the two.
+
+  · To ADD a project, a skill column, or an accomplishment: copy one whole
+    existing block and change the words. Do not type the 01 / 02 / 03 numbers
+    on the project rows — CSS generates them, so they renumber themselves.
+
+  · Search for  CHECK  to find placeholders I could not verify.
+    Please correct those.
+
+  (Note for editing: never type the comment-closing sequence inside another
+   comment — it ends the comment early and dumps the rest onto the page.)
+
+  ══════════════════════════════════════════════════════════════════════════
+-->
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Divyasri — Python developer building and maintaining client-facing desktop software. Debugging, feature delivery, and legacy migration.">
+  <meta name="theme-color" content="#1A1917">
+  <title>Divyasri — Python Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Martian+Mono:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Boot sequence. Skipped entirely when prefers-reduced-motion is set. -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <span class="preloader__count" id="preloader-count">00</span>
+    </div>
+    <div class="preloader__bar"><i id="preloader-bar"></i></div>
+  </div>
+
+  <!-- Pointer-only ornaments; script.js never creates them on touch devices. -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__dot"></span>
+    <span class="cursor__label" id="cursor-label"></span>
+  </div>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#hero">Skip to content</a>
+
+  <!-- ═════════════════════════ HEADER ═════════════════════════ -->
+  <header class="site-header" id="site-header">
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#expertise">Expertise</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ═════════════════════════ 01 · HERO ═════════════════════════ -->
+    <section class="hero" id="hero" data-section="Index">
+      <div class="hero__grid">
+
+        <!-- ══ EDIT: Your name ══ -->
+        <h1 class="hero__name" data-split="chars">Divyasri</h1>
+        <!-- ══ /EDIT ══ -->
+
+        <div class="hero__caret" aria-hidden="true"><span class="caret"></span></div>
+
+        <!-- ══ EDIT: Hero meta rows ══ -->
+        <dl class="meta">
+          <div class="meta__row" data-reveal>
+            <dt>role</dt>
+            <dd>Associate Software Programmer</dd>
+          </div>
+          <div class="meta__row" data-reveal>
+            <dt>focus</dt>
+            <dd>Python · Desktop Applications</dd>
+          </div>
+          <div class="meta__row" data-reveal>
+            <dt>based</dt>
+            <!-- CHECK: add your city here, e.g. "Chennai, India" -->
+            <dd>India</dd>
+          </div>
+          <div class="meta__row" data-reveal>
+            <dt>status</dt>
+            <dd><span class="dot"></span>Currently at Essdi Infotech</dd>
+          </div>
+        </dl>
+        <!-- ══ /EDIT ══ -->
+
+        <!-- ══ EDIT: Hero sentence ══ -->
+        <p class="hero__line" data-reveal>
+          I'm a Python developer with experience working on real-world applications
+          in a startup. I spend most of my time fixing issues, improving features,
+          and making software work better. I'm always looking to learn more and
+          build solutions that actually make an impact.
+        </p>
+        <!-- ══ /EDIT ══ -->
+
+        <div class="hero__actions" data-reveal>
+          <a class="btn btn--solid" href="#work" data-magnetic data-cursor="VIEW">Selected work</a>
+          <a class="btn" href="resume.pdf" id="downloadbtn" data-magnetic data-cursor="SAVE">Resume</a>
+        </div>
+      </div>
+
+      <span class="hero__scroll" aria-hidden="true">scroll</span>
+    </section>
+
+
+    <!-- ═════════════════════════ 02 · ABOUT ═════════════════════════ -->
+    <section class="section" id="about" data-section="About">
+      <header class="section__head">
+        <h2 class="section__title" data-split="words">About</h2>
+        <span class="rule" data-rule></span>
+      </header>
+
+      <div class="about__grid">
+
+        <figure class="plate" data-reveal>
+          <div class="plate__frame">
+            <picture>
+              <source type="image/webp" srcset="portrait-640.webp 640w, portrait-1280.webp 1280w"
+                sizes="(max-width: 900px) 70vw, 32vw">
+              <img src="portrait-640.jpg" srcset="portrait-640.jpg 640w, portrait-1280.jpg 1280w"
+                sizes="(max-width: 900px) 70vw, 32vw" width="640" height="640" loading="lazy" decoding="async"
+                alt="Portrait of Divyasri" id="portrait">
+            </picture>
+          </div>
+        </figure>
+
+        <div class="about__body">
+          <!-- ══ EDIT: About copy ══ -->
+          <p data-reveal>
+            I'm a Python developer working on real-world software in a startup, where a
+            bug report is not a ticket in a backlog — it's someone's Tuesday morning
+            going wrong. Most of my time goes into finding those problems, fixing them
+            properly, and testing the fix myself before it reaches anyone.
+          </p>
+          <p data-reveal>
+            Right now I maintain a client-facing desktop application end to end, from
+            bug resolution through feature delivery, and I'm leading its module-by-module
+            migration from PowerBasic to Python. I care about software that stays
+            reliable long after the release notes are forgotten.
+          </p>
+          <!-- ══ /EDIT ══ -->
+
+          <!-- ══ EDIT: Quick facts — the numbers count up on scroll ══ -->
+          <dl class="facts">
+            <div class="facts__item" data-reveal>
+              <dt data-count="3">0</dt>
+              <dd>Projects built</dd>
+            </div>
+            <div class="facts__item" data-reveal>
+              <dt data-count="2">0</dt>
+              <dd>Primary languages</dd>
+            </div>
+            <div class="facts__item" data-reveal>
+              <dt data-count="1">0</dt>
+              <dd>Live app maintained</dd>
+            </div>
+          </dl>
+          <!-- ══ /EDIT ══ -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════════════════════ 03 · EXPERTISE ═════════════════════════ -->
+    <section class="section" id="expertise" data-section="Expertise">
+      <header class="section__head">
+        <h2 class="section__title" data-split="words">Expertise</h2>
+        <span class="rule" data-rule></span>
+      </header>
+
+      <!-- ══ EDIT: Expertise columns — copy a whole <div class="skill"> to add one ══ -->
+      <div class="skills">
+
+        <div class="skill" data-reveal>
+          <h3>Languages &amp; Data</h3>
+          <ul>
+            <li>Python</li>
+            <li>Java</li>
+            <li>Oracle SQL</li>
+          </ul>
+        </div>
+
+        <div class="skill" data-reveal>
+          <h3>Core Development</h3>
+          <ul>
+            <li>Debugging &amp; root-cause analysis</li>
+            <li>Desktop application maintenance</li>
+            <li>Feature enhancement</li>
+            <li>Legacy migration</li>
+          </ul>
+        </div>
+
+        <div class="skill" data-reveal>
+          <h3>Web &amp; Tools</h3>
+          <ul>
+            <li>HTML, CSS, JavaScript</li>
+            <li>Django</li>
+            <li>Git &amp; GitHub</li>
+            <li>Deep learning (CNN)</li>
+          </ul>
+        </div>
+
+      </div>
+      <!-- ══ /EDIT ══ -->
+    </section>
+
+
+    <!-- ═════════════════════════ 04 · SELECTED WORK ═════════════════════════ -->
+    <!-- Inversion comes from body[], set by script.js -->
+    <section class="section" id="work" data-section="Work">
+      <header class="section__head">
+        <h2 class="section__title" data-split="words">Selected Work</h2>
+        <span class="rule" data-rule></span>
+      </header>
+
+      <!-- ══ EDIT: Projects — copy a whole <article class="work"> to add one.
+           The [ 01 ] number is automatic, so never type it. ══ -->
+      <div class="works">
+
+        <article class="work" data-reveal>
+          <span class="work__num" aria-hidden="true"></span>
+          <div class="work__main">
+            <h3 class="work__title">Apple Leaf Disease Detection</h3>
+            <p class="work__desc">
+              A deep-learning detection system using Faster R-CNN with a ResNet-50
+              backbone and a Feature Pyramid Network, identifying and classifying
+              diseases on apple leaves from photographs.
+            </p>
+            <ul class="chips">
+              <li>Python</li>
+              <li>Faster R-CNN</li>
+              <li>ResNet-50</li>
+              <li>FPN</li>
+            </ul>
+          </div>
+          <div class="work__link">
+            <span class="work__nolink">Research project</span>
+          </div>
+        </article>
+
+        <article class="work" data-reveal>
+          <span class="work__num" aria-hidden="true"></span>
+          <div class="work__main">
+            <h3 class="work__title">Land Buying Platform</h3>
+            <p class="work__desc">
+              A Django web application for browsing, filtering, and purchasing land
+              listings, with secure authentication and database-driven property
+              management throughout.
+            </p>
+            <ul class="chips">
+              <li>Django</li>
+              <li>Python</li>
+              <li>SQL</li>
+              <li>Auth</li>
+            </ul>
+          </div>
+          <div class="work__link">
+            <a href="https://landbuy100.netlify.app/" target="_blank" rel="noopener" data-cursor="OPEN">
+              Visit <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="work" data-reveal>
+          <span class="work__num" aria-hidden="true"></span>
+          <div class="work__main">
+            <h3 class="work__title">Personal Portfolio</h3>
+            <p class="work__desc">
+              A responsive portfolio site built from scratch in HTML, CSS, and
+              JavaScript — no frameworks, no build step — with smooth navigation and
+              a hand-written motion system.
+            </p>
+            <ul class="chips">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+          </div>
+          <div class="work__link">
+            <a href="https://adivyasri-portfolio.netlify.app/" target="_blank" rel="noopener" data-cursor="OPEN">
+              Visit <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+      <!-- ══ /EDIT ══ -->
+    </section>
+
+    <!-- ═════════════════════════ 05 · EXPERIENCE ═════════════════════════ -->
+    <section class="section" id="experience" data-section="Experience">
+      <header class="section__head">
+        <h2 class="section__title" data-split="words">Experience</h2>
+        <span class="rule" data-rule></span>
+      </header>
+
+      <!-- ══ EDIT: Roles — copy a whole <article class="role"> to add one ══ -->
+      <div class="roles">
+
+        <article class="role" data-reveal>
+          <div class="role__when">
+            <span class="role__date">Nov 2025 — Present</span>
+            <span class="role__badge">Current</span>
+          </div>
+
+          <div class="role__what">
+            <h3 class="role__title">Associate Software Programmer</h3>
+            <p class="role__org">Essdi Infotech Corporation</p>
+            <p class="role__desc">
+              Contributing to the development and maintenance of a client-facing desktop
+              application across the full lifecycle, from bug resolution to feature
+              delivery. I independently test every fix before deployment.
+            </p>
+
+            <ul class="role__points">
+              <li data-reveal>Resolved complex client-reported bugs across the desktop application.</li>
+              <li data-reveal>Improved existing features through targeted enhancements, contributing to a more stable
+                and consistent experience for end clients.</li>
+              <li data-reveal>Leading the module-by-module migration of the application from PowerBasic to Python.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+      <!-- ══ /EDIT ══ -->
+    </section>
+
+    <!-- ═════════════════════════ 06 · CONTACT ═════════════════════════ -->
+    <section class="section" id="contact" data-section="Contact">
+      <header class="section__head">
+        <h2 class="section__title" data-split="words">Contact</h2>
+        <span class="rule" data-rule></span>
+      </header>
+
+      <p class="contact__pitch" data-split="words">Let's build something reliable.</p>
+
+      <div class="contact__grid">
+
+        <!-- ══ EDIT: Contact details ══ -->
+        <dl class="meta meta--contact">
+          <div class="meta__row" data-reveal>
+            <dt>email</dt>
+            <dd><a href="mailto:divyasriashok2004@gmail.com" data-cursor="MAIL">divyasriashok2004@gmail.com</a></dd>
+          </div>
+          <div class="meta__row" data-reveal>
+            <dt>linkedin</dt>
+            <dd><a href="https://linkedin.com/in/divyasri08" target="_blank" rel="noopener"
+                data-cursor="OPEN">/in/divyasri08</a></dd>
+          </div>
+          <div class="meta__row" data-reveal>
+            <dt>github</dt>
+            <dd><a href="https://github.com/Divyasri2108" target="_blank" rel="noopener"
+                data-cursor="OPEN">/Divyasri2108</a></dd>
+          </div>
+        </dl>
+        <!-- ══ /EDIT ══ -->
+
+        <div class="contact__form" data-reveal>
+          <!-- ══ EDIT: Form setup ══
+
+               CHECK: this form will not send until you paste your own key.
+
+               1. Go to  web3forms.com  and enter this email address:
+                    divyasriashok2004@gmail.com
+               2. They email you an "access key" (a long code). No signup,
+                  no password, no card.
+               3. Paste it below, replacing PASTE_YOUR_ACCESS_KEY_HERE.
+
+               The key is meant to be public — it only lets a form send mail
+               to the address you verified, so it is safe in a public repo.
+               Free tier is roughly 250 messages a month.
+          ══ -->
+          <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+
+            <input type="hidden" name="access_key" value="PASTE_YOUR_ACCESS_KEY_HERE">
+            <input type="hidden" name="subject" value="New message from your portfolio">
+            <input type="hidden" name="from_name" value="Portfolio contact form">
+
+            <!-- Spam trap. Real people never see or fill this; bots do, and
+                 Web3Forms silently discards anything that has it filled. -->
+            <input type="checkbox" name="botcheck" class="is-honeypot" tabindex="-1" autocomplete="off"
+              aria-hidden="true">
+
+            <div class="field">
+              <input type="text" id="f-name" name="name" placeholder=" " required>
+              <label for="f-name">Name</label>
+              <span class="field__rule"></span>
+            </div>
+
+            <div class="field">
+              <input type="email" id="f-email" name="email" placeholder=" " required>
+              <label for="f-email">Email</label>
+              <span class="field__rule"></span>
+            </div>
+
+            <div class="field">
+              <textarea id="f-message" name="message" rows="4" placeholder=" " required></textarea>
+              <label for="f-message">Message</label>
+              <span class="field__rule"></span>
+            </div>
+
+            <button type="submit" class="btn btn--solid" data-magnetic data-cursor="SEND">Send message</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═════════════════════════ FOOTER ═════════════════════════ -->
+  <footer class="site-footer">
+    <span class="rule" data-rule></span>
+    <div class="site-footer__row">
+      <p>&copy; <span id="year">2026</span> Divyasri</p>
+      <a href="#hero" class="site-footer__top" data-cursor="TOP">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
+
